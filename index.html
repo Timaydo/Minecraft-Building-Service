@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Building Service</title>
+  <meta name="description" content="My work and projects">
+  <meta property="og:title" content="Minecraft Building Service">
+  <meta property="og:description" content="My work and projects">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Minecraft Building Service">
+  <meta name="twitter:description" content="My work and projects">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-soft: #161a22;
+      --card: #1c2230;
+      --card-hover: #232a3a;
+      --text: #e8ecf4;
+      --text-dim: #9aa4b8;
+      --accent: #6c8cff;
+      --accent-2: #a06cff;
+      --border: #2a3142;
+      --radius: 16px;
+      --max-width: 1120px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 17, 21, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .hero {
+      padding: 90px 0 70px;
+      position: relative;
+      overflow: clip;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(108,140,255,0.18), transparent 60%);
+      filter: blur(40px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero .container { position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-bottom: 22px;
+    }
+    .hero-tag .dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.lead {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      color: var(--text-dim);
+      max-width: 620px;
+      margin-bottom: 34px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: var(--card); }
+
+    section { padding: 70px 0; }
+
+    .section-head {
+      margin-bottom: 40px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      color: var(--text-dim);
+      max-width: 560px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .about-text p { margin-bottom: 16px; color: var(--text-dim); }
+    .about-text strong { color: var(--text); }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .skill {
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--text-dim);
+    }
+
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .about-card .stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .about-card .stat:last-child { border-bottom: none; }
+    .about-card .stat .num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .about-card .stat .label {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { color: var(--text); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 40px -18px rgba(108,140,255,0.4);
+    }
+    .project-thumb {
+      aspect-ratio: 16 / 10;
+      background: var(--bg-soft);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+    }
+    .project-thumb img {
+      width: 50%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .project-thumb img:only-child { width: 100%; }
+    .project-card:hover .project-thumb img { transform: scale(1.05); }
+
+    .project-info {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .project-tag {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-dim);
+    }
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .project-desc {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+      flex: 1;
+    }
+    .project-link {
+      margin-top: 14px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-dim);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .modal-gallery {
+      position: relative;
+      background: var(--bg-soft);
+    }
+    .modal-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .gallery-nav:hover { background: rgba(0,0,0,0.85); }
+    .gallery-prev { left: 12px; }
+    .gallery-next { right: 12px; }
+    .gallery-thumbs {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg-soft);
+    }
+    .gallery-thumb {
+      width: 64px; height: 42px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      opacity: 0.55;
+      border: 2px solid transparent;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .gallery-thumb:hover { opacity: 0.85; }
+    .gallery-thumb.active { opacity: 1; border-color: var(--accent); }
+    .gallery-counter {
+      position: absolute;
+      bottom: 12px; right: 12px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .modal-body { padding: 28px; }
+    .modal-body h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .modal-body p { color: var(--text-dim); margin-bottom: 18px; }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .modal-close {
+      position: absolute;
+      top: 14px; right: 14px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: rgba(0,0,0,0.8); }
+
+    .lang-btn-modal {
+      position: absolute;
+      top: 14px; right: 60px;
+      background: rgba(0,0,0,0.5);
+      border: none;
+      color: #fff;
+      padding: 7px 13px;
+      z-index: 5;
+    }
+    .lang-btn-modal:hover { background: rgba(0,0,0,0.8); border-color: transparent; color: #fff; }
+    .lang-btn-modal .lang-current { color: rgba(255,255,255,0.55); }
+    .lang-btn-modal .lang-sep { color: rgba(255,255,255,0.4); }
+    .lang-btn-modal .lang-other { color: #fff; }
+
+    .contact {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .contact-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .contact-icon {
+      width: 48px; height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+    .contact-card .label { font-size: 0.85rem; color: var(--text-dim); }
+    .contact-card .value { font-weight: 600; }
+
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+    footer .heart { color: var(--accent); }
+
+    @media (max-width: 860px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px; left: 0; right: 0;
+        flex-direction: column;
+        background: var(--bg-soft);
+        border-bottom: 1px solid var(--border);
+        padding: 20px;
+        gap: 16px;
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      section { padding: 50px 0; }
+      .hero { padding: 60px 0 40px; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .lang-btn:active { transform: scale(0.96); }
+    .lang-btn .lang-current { color: var(--text-dim); }
+    .lang-btn .lang-sep { color: var(--border); }
+    .lang-btn .lang-other { color: var(--text); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.6s ease both; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span id="logoBold"></span><span id="logoLight"></span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" id="navAbout"></a></li>
+        <li><a href="#portfolio" id="navWorks"></a></li>
+        <li><a href="#contact" id="navContact"></a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">
+          <span class="lang-current">EN</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-other">RU</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-tag"><span class="dot"></span> <span id="heroTag"></span></div>
+      <h1 id="heroHeading"></h1>
+      <p class="lead" id="heroLead"></p>
+      <div class="hero-buttons">
+        <a href="#portfolio" class="btn btn-primary" id="heroBtnPrimary"></a>
+        <a href="#contact" class="btn btn-ghost" id="heroBtnSecondary"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="aboutTitle"></h2>
+        <p id="aboutSub"></p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p id="aboutText1"></p>
+          <p id="aboutText2"></p>
+          <div class="skills" id="skillsList"></div>
+        </div>
+        <div class="about-card" id="statsCard"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="worksTitle"></h2>
+        <p id="worksSub"></p>
+      </div>
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="contactTitle"></h2>
+        <p id="contactSub"></p>
+      </div>
+      <div class="contact-grid" id="contactGrid"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> <span id="footerName"></span> · <span id="footerText"></span>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <button class="lang-btn lang-btn-modal" id="langBtnModal" type="button" aria-label="Switch language">
+        <span class="lang-current">EN</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-other">RU</span>
+      </button>
+      <div class="modal-gallery">
+        <img class="modal-img" id="modalImg" src="" alt="">
+        <button class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Previous">‹</button>
+        <button class="gallery-nav gallery-next" id="galleryNext" aria-label="Next">›</button>
+        <span class="gallery-counter" id="galleryCounter"></span>
+      </div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+      <div class="modal-body">
+        <h3 id="modalTitle"></h3>
+        <div class="modal-tags" id="modalTags"></div>
+        <p id="modalDesc"></p>
+        <a id="modalLink" class="btn btn-primary" href="#" target="_blank" rel="noopener" style="display:none;"></a>
+      </div>
+    </div>
+  </div>
+
+  <script src="profile.js"></script>
+  <script src="projects.js"></script>
+  <script src="texts.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    let LANG = 'en';
+    try {
+      const saved = localStorage.getItem('site_lang');
+      if (saved === 'en' || saved === 'ru') LANG = saved;
+    } catch (e) {}
+
+    const TEXTS_    = (typeof TEXTS   !== 'undefined') ? TEXTS   : {};
+    const PROFILE_  = (typeof PROFILE !== 'undefined') ? PROFILE : {};
+    const PROJECTS_ = (typeof PROJECTS !== 'undefined') ? PROJECTS : [];
+
+    function L(obj) {
+      if (obj === null || obj === undefined) return '';
+      if (typeof obj === 'string') return obj;
+      return obj[LANG] || obj.en || '';
+    }
+    function fill(str) {
+      const name = (PROFILE_ && PROFILE_.name) ? PROFILE_.name : '';
+      return String(str || '').replace(/\{name\}/g, name).replace(/\{heart\}/g, '♥');
+    }
+    function setEl(id, val, asHTML) {
+      const el = document.getElementById(id);
+      if (!el || val === undefined || val === null) return;
+      if (asHTML) el.innerHTML = val; else el.textContent = val;
+    }
+
+    function applyTexts() {
+      const T = TEXTS_;
+      const P = PROFILE_;
+      const name = (P && P.name) ? P.name : '';
+
+      document.title = fill(L(T.browserTitle));
+      setEl('logoBold', L(T.logoBold));
+      setEl('logoLight', L(T.logoLight));
+      setEl('navAbout', L(T.navAbout));
+      setEl('navWorks', L(T.navWorks));
+      setEl('navContact', L(T.navContact));
+      setEl('heroTag', L(T.heroTag));
+
+      const hh = document.getElementById('heroHeading');
+      if (hh) {
+        hh.innerHTML = L(T.heroHeading).replace(/\{name\}/g,
+          '<span class="grad" id="heroName">' + name + '</span>');
+      }
+      const leadVal = L(T.heroLead);
+      setEl('heroLead', leadVal || L(P.lead));
+      setEl('heroBtnPrimary', L(T.heroBtnPrimary));
+      setEl('heroBtnSecondary', L(T.heroBtnSecondary));
+
+      const hn = document.getElementById('heroName');
+      if (hn) hn.textContent = name;
+      setEl('footerName', name);
+
+      setEl('aboutTitle', L(T.aboutTitle));
+      setEl('aboutSub', L(T.aboutSub));
+      setEl('worksTitle', L(T.worksTitle));
+      setEl('worksSub', L(T.worksSub));
+      setEl('contactTitle', L(T.contactTitle));
+      setEl('contactSub', L(T.contactSub));
+      setEl('footerText', fill(L(T.footerText)), true);
+
+      const closeBtn = document.getElementById('modalClose');
+      if (closeBtn) closeBtn.setAttribute('aria-label', L(T.closeAria));
+      const prevBtn = document.getElementById('galleryPrev');
+      if (prevBtn) prevBtn.setAttribute('aria-label', L(T.prevAria));
+      const nextBtn = document.getElementById('galleryNext');
+      if (nextBtn) nextBtn.setAttribute('aria-label', L(T.nextAria));
+      const linkBtn = document.getElementById('modalLink');
+      if (linkBtn) linkBtn.textContent = L(T.openLink);
+    }
+
+    function applyProfile() {
+      const P = PROFILE_;
+      setEl('aboutText1', L(P.about1));
+      setEl('aboutText2', L(P.about2));
+
+      const skillsEl = document.getElementById('skillsList');
+      if (skillsEl) {
+        skillsEl.innerHTML = '';
+        (P.skills || []).forEach(s => {
+          const el = document.createElement('span');
+          el.className = 'skill';
+          el.textContent = s;
+          skillsEl.appendChild(el);
+        });
+      }
+
+      const statsEl = document.getElementById('statsCard');
+      if (statsEl) {
+        statsEl.innerHTML = '';
+        (P.stats || []).forEach(st => {
+          const row = document.createElement('div');
+          row.className = 'stat';
+          row.innerHTML = '<span class="num">' + L(st.value) + '</span><span class="label">' + L(st.label) + '</span>';
+          statsEl.appendChild(row);
+        });
+      }
+
+      const contactEl = document.getElementById('contactGrid');
+      if (contactEl) {
+        contactEl.innerHTML = '';
+        (P.contacts || []).forEach(c => {
+          const card = document.createElement('a');
+          card.className = 'contact-card';
+          card.href = c.link || '#';
+          if (c.link && c.link.startsWith('http')) {
+            card.target = '_blank'; card.rel = 'noopener';
+          }
+          card.innerHTML =
+            '<div class="contact-icon">' + (c.icon || '✉') + '</div>' +
+            '<div><div class="label">' + c.label + '</div>' +
+            '<div class="value">' + c.value + '</div></div>';
+          contactEl.appendChild(card);
+        });
+      }
+    }
+
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => navLinks.classList.remove('open'))
+    );
+
+    const projects = PROJECTS_;
+
+    const grid = document.getElementById('portfolioGrid');
+    const filterBar = document.getElementById('filterBar');
+    let currentFilter = 'all';
+    const SHOW_FILTERS = false;
+
+    function buildFilters() {
+      filterBar.innerHTML = '';
+      if (!SHOW_FILTERS) { filterBar.style.display = 'none'; return; }
+      filterBar.style.display = '';
+      const tags = ['all'];
+      projects.forEach(p => (p.tags || []).forEach(t => { if (!tags.includes(t)) tags.push(t); }));
+      tags.forEach(t => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (t === currentFilter ? ' active' : '');
+        btn.textContent = t === 'all' ? L(TEXTS_.filterAll) : t;
+        btn.addEventListener('click', () => {
+          currentFilter = t;
+          filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderProjects();
+        });
+        filterBar.appendChild(btn);
+      });
+    }
+
+    function renderProjects() {
+      grid.innerHTML = '';
+      const list = projects.filter(p =>
+        currentFilter === 'all' || (p.tags && p.tags.includes(currentFilter))
+      );
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="empty-state">' + L(TEXTS_.emptyState) + '</div>';
+        return;
+      }
+      list.forEach((p, i) => {
+        const card = document.createElement('div');
+        card.className = 'project-card fade-up';
+        card.style.animationDelay = (i * 0.06) + 's';
+        const title = L(p.title) || L(TEXTS_.untitled);
+        const tagsHtml = (p.tags || []).slice(0, 3)
+          .map(t => '<span class="project-tag">' + L(t) + '</span>').join('');
+        const shot2Alt = L(TEXTS_.screenshotAlt).replace(/\{n\}/g, '2');
+        card.innerHTML =
+          '<div class="project-thumb">' +
+            '<img src="' + (p.image || '') + '" alt="' + title + '" loading="lazy" onerror="this.remove()">' +
+            (p.image2 ? '<img src="' + p.image2 + '" alt="' + title + ' — ' + shot2Alt + '" loading="lazy" onerror="this.remove()">' : '') +
+          '</div>' +
+          '<div class="project-info">' +
+            '<div class="project-tags">' + tagsHtml + '</div>' +
+            '<div class="project-title">' + title + '</div>' +
+            '<div class="project-desc">' + L(p.description) + '</div>' +
+            '<div class="project-link">' + L(TEXTS_.detailsLink) + '</div>' +
+          '</div>';
+        card.addEventListener('click', () => openModal(p));
+        grid.appendChild(card);
+      });
+    }
+
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalTags = document.getElementById('modalTags');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalLink = document.getElementById('modalLink');
+    const modalClose = document.getElementById('modalClose');
+    const galleryPrev = document.getElementById('galleryPrev');
+    const galleryNext = document.getElementById('galleryNext');
+    const galleryThumbs = document.getElementById('galleryThumbs');
+    const galleryCounter = document.getElementById('galleryCounter');
+    let galleryImages = [];
+    let galleryIndex = 0;
+    let modalProject = null;
+
+    function showGalleryImage(i) {
+      galleryIndex = (i + galleryImages.length) % galleryImages.length;
+      modalImg.src = galleryImages[galleryIndex];
+      modalImg.onerror = function() { this.src = 'images/placeholder.svg'; };
+      galleryCounter.textContent = (galleryIndex + 1) + ' / ' + galleryImages.length;
+      galleryThumbs.querySelectorAll('.gallery-thumb').forEach((t, idx) => {
+        t.classList.toggle('active', idx === galleryIndex);
+      });
+    }
+
+    function openModal(p) {
+      modalProject = p;
+      const title = L(p.title) || L(TEXTS_.untitled);
+      modalImg.alt = title;
+      modalTitle.textContent = title;
+      modalDesc.textContent = L(p.fullDescription) || L(p.description) || '';
+      modalTags.innerHTML = (p.tags || []).map(t => '<span class="project-tag">' + L(t) + '</span>').join('');
+      if (p.link) {
+        modalLink.href = p.link;
+        modalLink.style.display = 'inline-flex';
+      } else {
+        modalLink.style.display = 'none';
+      }
+
+      galleryImages = [p.image || 'images/placeholder.svg'];
+      if (p.image2) galleryImages.push(p.image2);
+
+      galleryThumbs.innerHTML = '';
+      galleryImages.forEach((src, idx) => {
+        const t = document.createElement('img');
+        t.className = 'gallery-thumb';
+        t.src = src;
+        t.alt = L(TEXTS_.screenshotAlt).replace(/\{n\}/g, String(idx + 1));
+        t.addEventListener('click', () => showGalleryImage(idx));
+        t.onerror = function() { this.src = 'images/placeholder.svg'; };
+        galleryThumbs.appendChild(t);
+      });
+      galleryThumbs.style.display = galleryImages.length > 1 ? 'flex' : 'none';
+      galleryPrev.style.display = galleryNext.style.display = galleryCounter.style.display = galleryImages.length > 1 ? '' : 'none';
+
+      showGalleryImage(0);
+      modalOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function refreshModal() {
+      if (!modalProject || !modalOverlay.classList.contains('open')) return;
+      const p = modalProject;
+      const title = L(p.title) || L(TEXTS_.untitled);
+      modalTitle.textContent = title;
+      modalImg.alt = title;
+      modalDesc.textContent = L(p.fullDescription) || L(p.description) || '';
+      modalLink.textContent = L(TEXTS_.openLink);
+      galleryThumbs.querySelectorAll('.gallery-thumb').forEach((t, idx) => {
+        t.alt = L(TEXTS_.screenshotAlt).replace(/\{n\}/g, String(idx + 1));
+      });
+    }
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+    galleryPrev.addEventListener('click', () => showGalleryImage(galleryIndex - 1));
+    galleryNext.addEventListener('click', () => showGalleryImage(galleryIndex + 1));
+    document.addEventListener('keydown', e => {
+      if (!modalOverlay.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowLeft') showGalleryImage(galleryIndex - 1);
+      else if (e.key === 'ArrowRight') showGalleryImage(galleryIndex + 1);
+    });
+
+    const langButtons = document.querySelectorAll('.lang-btn');
+    function renderLangButton() {
+      const cur = (LANG === 'en') ? 'EN' : 'RU';
+      const oth = (LANG === 'en') ? 'RU' : 'EN';
+      langButtons.forEach(btn => {
+        btn.querySelector('.lang-current').textContent = cur;
+        btn.querySelector('.lang-other').textContent = oth;
+      });
+    }
+    function setLang(newLang) {
+      if (newLang !== 'en' && newLang !== 'ru') return;
+      if (newLang === LANG) return;
+      LANG = newLang;
+      try { localStorage.setItem('site_lang', LANG); } catch (e) {}
+      document.documentElement.lang = LANG;
+      renderLangButton();
+      applyTexts();
+      applyProfile();
+      renderProjects();
+      refreshModal();
+    }
+    langButtons.forEach(btn =>
+      btn.addEventListener('click', () => setLang(LANG === 'en' ? 'ru' : 'en'))
+    );
+
+    document.documentElement.lang = LANG;
+    renderLangButton();
+    applyTexts();
+    applyProfile();
+    buildFilters();
+    renderProjects();
+  </script>
+</body>
+</html>
