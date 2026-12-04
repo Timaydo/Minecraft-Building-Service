@@ -1,2 +1,2 @@
-# Minecraft-Building-Service
-Custom Minecraft builds for servers, communities, and content creators — lobbies, spawns, hubs, maps, and detailed environments built with quality and performance in mind.
+# Minecraft-Service
+Custom Minecraft builds for servers, communities, and content creators. Custom modpacks, plugin setup, server configuration, and fixes. Simple and fast.
